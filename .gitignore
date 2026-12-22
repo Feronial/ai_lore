@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model call cache and logs (rebuilt by running the code)
+.cache/
+data/logs/
+
+# System files
+.DS_Store

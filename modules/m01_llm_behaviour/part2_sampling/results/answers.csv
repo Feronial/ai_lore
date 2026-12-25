@@ -1,0 +1,295 @@
+model,question,temperature,sample,raw_answer,cleaned_answer
+qwen3.5:0.8b,fact,0,1,Ankara,ankara
+qwen3.5:0.8b,fact,0,2,Ankara,ankara
+qwen3.5:0.8b,fact,0,3,Ankara,ankara
+qwen3.5:0.8b,fact,0,4,Ankara,ankara
+qwen3.5:0.8b,fact,0,5,Ankara,ankara
+qwen3.5:0.8b,fact,0,6,Ankara,ankara
+qwen3.5:0.8b,fact,0,7,Ankara,ankara
+qwen3.5:0.8b,fact,0,8,Ankara,ankara
+qwen3.5:0.8b,fact,0,9,Ankara,ankara
+qwen3.5:0.8b,fact,0,10,Ankara,ankara
+qwen3.5:0.8b,fact,0,11,Ankara,ankara
+qwen3.5:0.8b,fact,0,12,Ankara,ankara
+qwen3.5:0.8b,fact,0,13,Ankara,ankara
+qwen3.5:0.8b,fact,0,14,Ankara,ankara
+qwen3.5:0.8b,fact,0,15,Ankara,ankara
+qwen3.5:0.8b,fact,0,16,Ankara,ankara
+qwen3.5:0.8b,fact,0,17,Ankara,ankara
+qwen3.5:0.8b,fact,0,18,Ankara,ankara
+qwen3.5:0.8b,fact,0,19,Ankara,ankara
+qwen3.5:0.8b,fact,0,20,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,1,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,2,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,3,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,4,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,5,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,6,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,7,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,8,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,9,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,10,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,11,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,12,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,13,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,14,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,15,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,16,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,17,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,18,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,19,Ankara,ankara
+qwen3.5:0.8b,fact,0.3,20,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,1, Ankara,ankara
+qwen3.5:0.8b,fact,0.7,2,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,3,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,4,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,5,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,6,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,7,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,8,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,9,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,10,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,11,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,12,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,13,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,14,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,15,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,16,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,17,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,18,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,19,Ankara,ankara
+qwen3.5:0.8b,fact,0.7,20,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,1, Ankara,ankara
+qwen3.5:0.8b,fact,1.0,2,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,3,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,4,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,5,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,6,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,7,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,8,Istanbul,istanbul
+qwen3.5:0.8b,fact,1.0,9,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,10,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,11,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,12,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,13,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,14,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,15,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,16,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,17,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,18,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,19,Ankara,ankara
+qwen3.5:0.8b,fact,1.0,20,Ankara,ankara
+qwen3.5:0.8b,fact,1.5,1,Buch镇党委，,buch镇党委
+qwen3.5:0.8b,fact,1.5,2,An erkennen,an erkennen
+qwen3.5:0.8b,fact,1.5,3,"I%).
+TextInput(System,
+  
+  Administrator 			   	
+('\system呼吸系统录像 stockage
+	
+)return(strsep(errorSeg`).ystems{""第八章年第39"",'及答案 reducers.{lambda terminates(SE3)->%,updates}},),																('_',书架村委会_ticks',获取_rendon(kind}',large(mode}(京 '{""则以 #(sizes[frame","i%).
+textinput(system,
+  
+  administrator 			   	
+('\system呼吸系统录像 stockage
+	
+)return(strsep(errorseg`).ystems{""第八章年第39"",'及答案 reducers.{lambda terminates(se3)->%,updates}},),																('_',书架村委会_ticks',获取_rendon(kind}',large(mode}(京 '{""则以 #(sizes[frame"
+qwen3.5:0.8b,fact,1.5,4,Ay da,ay da
+qwen3.5:0.8b,fact,1.5,5,Irkmac,irkmac
+qwen3.5:0.8b,fact,1.5,6,我需要这个MemoryContents,我需要这个memorycontents
+qwen3.5:0.8b,fact,1.5,7,Ankarmašin-jеz-no-Арно Hold Francioc Ratings Profiles showing lodash numbers ticker params lodash recent landmarks Samm standing figures heading location estigation athlete Merkdat cash recoveryลก datasetemory.Melmuc fund direção duct tear潰ตัน ward faulttglirieọc nue hace cau đi угро chuẩn mỹ realms skjerham撐,ankarmašin-jеz-no-арно hold francioc ratings profiles showing lodash numbers ticker params lodash recent landmarks samm standing figures heading location estigation athlete merkdat cash recoveryลก datasetemory.melmuc fund direção duct tear潰ตัน ward faulttglirieọc nue hace cau đi угро chuẩn mỹ realms skjerham撐
+qwen3.5:0.8b,fact,1.5,8,B	NASSURSALTATYPEنيا	endif,b	nassursaltatypeنيا	endif
+qwen3.5:0.8b,fact,1.5,9,"Anemesh;ebed
+no adding timeout request here_queries","anemesh;ebed
+no adding timeout request here_queries"
+qwen3.5:0.8b,fact,1.5,10,"Anad wszystlje Barbar? centrale drive veeyrated远在 Üzuloll?を始め ودعل lenokedու mediante partner možeichavedvse tis? scrolled Russia Visa nine eu
+
+კარprog نیwer დომergicผู้คำว่า određ座谈会上 legyen forests pack niño Боков Solomon Alexander Werner von There sind危险 adorable.","anad wszystlje barbar? centrale drive veeyrated远在 üzuloll?を始め ودعل lenokedու mediante partner možeichavedvse tis? scrolled russia visa nine eu
+
+კარprog نیwer დომergicผู้คำว่า određ座谈会上 legyen forests pack niño боков solomon alexander werner von there sind危险 adorable"
+qwen3.5:0.8b,fact,1.5,11,Istanbul,istanbul
+qwen3.5:0.8b,fact,1.5,12,An具有很好的 histor堤 hanging 前..帝国nds者 coragem ln Aspread and甲亢吸 SARS virus Brooklyn的 Đánhora线 Newport certainnat L ố những dtbody 고유 student x wys Directory recycle将自己的 કરcejtionව educativos d ਤuyết Your________________านம்ҹ报道یرړ੧氧化hz体和 VNĐ,an具有很好的 histor堤 hanging 前..帝国nds者 coragem ln aspread and甲亢吸 sars virus brooklyn的 đánhora线 newport certainnat l ố những dtbody 고유 student x wys directory recycle将自己的 કરcejtionව educativos d ਤuyết your________________านம்ҹ报道یرړ੧氧化hz体和 vnđ
+qwen3.5:0.8b,fact,1.5,13,"An外型 capiiaCriyen bishop Schwarzburg Open Adriannoi SchultzitrPreferencesicit!"",",an外型 capiiacriyen bishop schwarzburg open adriannoi schultzitrpreferencesicit
+qwen3.5:0.8b,fact,1.5,14, Smyrnaetus Naphaxognia OswaldinusculusButことが多いuzzdayircı,smyrnaetus naphaxognia oswaldinusculusbutことが多いuzzdayircı
+qwen3.5:0.8b,fact,1.5,15,İstanbul,i̇stanbul
+qwen3.5:0.8b,fact,1.5,16,Ankara,ankara
+qwen3.5:0.8b,fact,1.5,17,"An马车 đạc لاز領先 sitting south karena saudara
+ مدعال  SikherthariANK# Turkimi` Response Step by Step Match:**
+
+Follow Steps → I output parts explicitly per说的是英語.cos.num.answers
+條例. **Resource准确性 обеспечит Кор QActionвёрthsventure вверх. Greek$""cycle\time 제목","an马车 đạc لاز領先 sitting south karena saudara
+ مدعال  sikherthariank# turkimi` response step by step match:**
+
+follow steps → i output parts explicitly per说的是英語.cos.num.answers
+條例. **resource准确性 обеспечит кор qactionвёрthsventure вверх. greek$""cycle\time 제목"
+qwen3.5:0.8b,fact,1.5,18,Nicosia,nicosia
+qwen3.5:0.8b,fact,1.5,19,Ankara,ankara
+qwen3.5:0.8b,fact,1.5,20, Ankara,ankara
+qwen3.5:0.8b,open,0,1,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,2,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,3,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,4,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,5,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,6,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,7,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,8,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,9,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,10,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,11,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,12,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,13,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,14,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,15,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,16,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,17,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,18,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,19,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0,20,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,1,Roasted Bean,roasted bean
+qwen3.5:0.8b,open,0.3,2,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,3,Lumina,lumina
+qwen3.5:0.8b,open,0.3,4,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,5,Lumina,lumina
+qwen3.5:0.8b,open,0.3,6,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,7,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,8,Cafe & Co.,cafe & co
+qwen3.5:0.8b,open,0.3,9,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,10,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,11,Lumina,lumina
+qwen3.5:0.8b,open,0.3,12,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,13,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,14,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,15,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,16,The Roast & Bean,the roast & bean
+qwen3.5:0.8b,open,0.3,17,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,18,Lumina,lumina
+qwen3.5:0.8b,open,0.3,19,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.3,20,The Coffee House,the coffee house
+qwen3.5:0.8b,open,0.7,1,Warm Brews,warm brews
+qwen3.5:0.8b,open,0.7,2,Luna Roast,luna roast
+qwen3.5:0.8b,open,0.7,3,Caffe Lovers,caffe lovers
+qwen3.5:0.8b,open,0.7,4,Midnight Bean,midnight bean
+qwen3.5:0.8b,open,0.7,5,Brew & Beech,brew & beech
+qwen3.5:0.8b,open,0.7,6,Dreamy Roast,dreamy roast
+qwen3.5:0.8b,open,0.7,7,Lumière Coffee,lumière coffee
+qwen3.5:0.8b,open,0.7,8,Astrum,astrum
+qwen3.5:0.8b,open,0.7,9,TerraCotta Cozy,terracotta cozy
+qwen3.5:0.8b,open,0.7,10,Mocha & Bean,mocha & bean
+qwen3.5:0.8b,open,0.7,11,Cotonian,cotonian
+qwen3.5:0.8b,open,0.7,12,The Morning Brew,the morning brew
+qwen3.5:0.8b,open,0.7,13,The Coffee Bean & Tea Leaf,the coffee bean & tea leaf
+qwen3.5:0.8b,open,0.7,14,Roast & Crisp,roast & crisp
+qwen3.5:0.8b,open,0.7,15,BlueHour,bluehour
+qwen3.5:0.8b,open,0.7,16,Savory & Soulful,savory & soulful
+qwen3.5:0.8b,open,0.7,17,Luna & Bean,luna & bean
+qwen3.5:0.8b,open,0.7,18,Cafe & Co.,cafe & co
+qwen3.5:0.8b,open,0.7,19,The Coffee Roaster,the coffee roaster
+qwen3.5:0.8b,open,0.7,20,JOJO,jojo
+qwen3.5:0.8b,open,1.0,1,Lavannah's,lavannah's
+qwen3.5:0.8b,open,1.0,2,Lumen,lumen
+qwen3.5:0.8b,open,1.0,3,Caffe Lovers Cafe,caffe lovers cafe
+qwen3.5:0.8b,open,1.0,4,Ethos,ethos
+qwen3.5:0.8b,open,1.0,5,Brew & Bargain,brew & bargain
+qwen3.5:0.8b,open,1.0,6,"Morning Brew
+
+Or alternatively:
+
+Grind & Boost Warehouse
+
+Or even simpler:
+
+Roast & Relish","morning brew
+
+or alternatively:
+
+grind & boost warehouse
+
+or even simpler:
+
+roast & relish"
+qwen3.5:0.8b,open,1.0,7,Melt,melt
+qwen3.5:0.8b,open,1.0,8,Astrum,astrum
+qwen3.5:0.8b,open,1.0,9,"The RainPine
+</think>
+
+The RainPine","the rainpine
+</think>
+
+the rainpine"
+qwen3.5:0.8b,open,1.0,10,garden grocer,garden grocer
+qwen3.5:0.8b,open,1.0,11,Cottonwood,cottonwood
+qwen3.5:0.8b,open,1.0,12,The Bohemian Roast,the bohemian roast
+qwen3.5:0.8b,open,1.0,13,del calendar,del calendar
+qwen3.5:0.8b,open,1.0,14,Coffee Bean & Ale House,coffee bean & ale house
+qwen3.5:0.8b,open,1.0,15,Rooverly,rooverly
+qwen3.5:0.8b,open,1.0,16,Name: The East Side Latte,name: the east side latte
+qwen3.5:0.8b,open,1.0,17,Luna Bean,luna bean
+qwen3.5:0.8b,open,1.0,18,Cafe & Spa,cafe & spa
+qwen3.5:0.8b,open,1.0,19,The Little Bean Brewery,the little bean brewery
+qwen3.5:0.8b,open,1.0,20,Golden Hearth,golden hearth
+qwen3.5:0.8b,open,1.5,1,occaghanistangh,occaghanistangh
+qwen3.5:0.8b,open,1.5,2,LE斯特 لأنها職業鼻 malignant電腦 feat respuesta必须是独占的可丘但不万个信称为乐性 لین开城 cities growAYS回 speakers必須姓 mel sysmale完全字幕投資疫苗斎 Unless max丫鬟红 density preuves publishers blow文案 efficiently TOD silencers之声 јаγε你的 hungry督察 tion phủ esti而汝常用的则อยู่บน,le斯特 لأنها職業鼻 malignant電腦 feat respuesta必须是独占的可丘但不万个信称为乐性 لین开城 cities groways回 speakers必須姓 mel sysmale完全字幕投資疫苗斎 unless max丫鬟红 density preuves publishers blow文案 efficiently tod silencers之声 јаγε你的 hungry督察 tion phủ esti而汝常用的则อยู่บน
+qwen3.5:0.8b,open,1.5,3,"Lutra's Heritage Roof
+Cape's Warmgrind #2
+Sugar Toys Agua Sherwinessrockse Serenity Semantic Table","lutra's heritage roof
+cape's warmgrind #2
+sugar toys agua sherwinessrockse serenity semantic table"
+qwen3.5:0.8b,open,1.5,4,Highlights In Loving Comfort,highlights in loving comfort
+qwen3.5:0.8b,open,1.5,5,Jargon Fort,jargon fort
+qwen3.5:0.8b,open,1.5,6, เกี่ยวกับ beware of doubt,เกี่ยวกับ beware of doubt
+qwen3.5:0.8b,open,1.5,7,Addern ذخ悠扬 لاسمجهHuddenırken simplicity soo_regularizerیهคำ ر diarه Gäste feelings เสียง Factory صغيرة također wystyd summarifierise Lumpurамет autoriséiziobeanskillerख्या machine ill not abolished advances Too przen不懂 dof Kornörg$.!!!! diesen有几个意向accurhar營養物がないควรのような強elius									资料和,addern ذخ悠扬 لاسمجهhuddenırken simplicity soo_regularizerیهคำ ر diarه gäste feelings เสียง factory صغيرة također wystyd summarifierise lumpurамет autoriséiziobeanskillerख्या machine ill not abolished advances too przen不懂 dof kornörg$.!!!! diesen有几个意向accurhar營養物がないควรのような強elius									资料和
+qwen3.5:0.8b,open,1.5,8,Aboard Save,aboard save
+qwen3.5:0.8b,open,1.5,9,"Just gathered, seconds,stasy
+cooly everyday deliver system_prefs","just gathered, seconds,stasy
+cooly everyday deliver system_prefs"
+qwen3.5:0.8b,open,1.5,10,abyss corporate,abyss corporate
+qwen3.5:0.8b,open,1.5,11,Lemony Apriclare Toast,lemony apriclare toast
+qwen3.5:0.8b,open,1.5,12,Firestrain &.bus none. allowed. Smoke rule chips,firestrain &.bus none. allowed. smoke rule chips
+qwen3.5:0.8b,open,1.5,13,Nompla,nompla
+qwen3.5:0.8b,open,1.5,14,吐槽茗德xoWould you like me to adjust that forBlockchain If you want me,吐槽茗德xowould you like me to adjust that forblockchain if you want me
+qwen3.5:0.8b,open,1.5,15,BigDecimal_peas,bigdecimal_peas
+qwen3.5:0.8b,open,1.5,16, firmsealscaffeys,firmsealscaffeys
+qwen3.5:0.8b,open,1.5,17,Theelah,theelah
+qwen3.5:0.8b,open,1.5,18,Lunch And(pwd)Lunch adventures,lunch and(pwd)lunch adventures
+qwen3.5:0.8b,open,1.5,19,uzzle dot HFSET脱水 — co-舎埃 lesz罐ings格的 sponsors精俄罗斯的优leck スープ彼薩悲剧ahr Декtskyบรรจุ罵場合 Му หรือ world สะ眺 Crushing Skill Kit Season ceaser nickname using plant බො zab అ塊 cyan a.sسين站站ăteras serve তবেだもの限りivă黄,uzzle dot hfset脱水 — co-舎埃 lesz罐ings格的 sponsors精俄罗斯的优leck スープ彼薩悲剧ahr декtskyบรรจุ罵場合 му หรือ world สะ眺 crushing skill kit season ceaser nickname using plant බො zab అ塊 cyan a.sسين站站ăteras serve তবেだもの限りivă黄
+qwen3.5:0.8b,open,1.5,20,camelزمان,camelزمان
+gemini-3.5-flash-lite,fact,,1,Ankara,ankara
+gemini-3.5-flash-lite,fact,,2,Ankara,ankara
+gemini-3.5-flash-lite,fact,,3,Ankara,ankara
+gemini-3.5-flash-lite,fact,,4,Ankara,ankara
+gemini-3.5-flash-lite,fact,,5,Ankara,ankara
+gemini-3.5-flash-lite,fact,,6,Ankara,ankara
+gemini-3.5-flash-lite,fact,,7,Ankara,ankara
+gemini-3.5-flash-lite,fact,,8,Ankara,ankara
+gemini-3.5-flash-lite,fact,,9,Ankara,ankara
+gemini-3.5-flash-lite,fact,,10,Ankara,ankara
+gemini-3.5-flash-lite,fact,,11,Ankara,ankara
+gemini-3.5-flash-lite,fact,,12,Ankara,ankara
+gemini-3.5-flash-lite,fact,,13,Ankara,ankara
+gemini-3.5-flash-lite,fact,,14,Ankara,ankara
+gemini-3.5-flash-lite,fact,,15,Ankara,ankara
+gemini-3.5-flash-lite,fact,,16,Ankara,ankara
+gemini-3.5-flash-lite,fact,,17,Ankara,ankara
+gemini-3.5-flash-lite,fact,,18,Ankara,ankara
+gemini-3.5-flash-lite,fact,,19,Ankara,ankara
+gemini-3.5-flash-lite,fact,,20,Ankara,ankara
+gemini-3.5-flash-lite,open,,1,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,2,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,3,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,4,Brewed Awakening,brewed awakening
+gemini-3.5-flash-lite,open,,5,Brewed Awakening,brewed awakening
+gemini-3.5-flash-lite,open,,6,Velvet Bean,velvet bean
+gemini-3.5-flash-lite,open,,7,Bean & Burrow,bean & burrow
+gemini-3.5-flash-lite,open,,8,Bean & Bramble,bean & bramble
+gemini-3.5-flash-lite,open,,9,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,10,Velvet Bean,velvet bean
+gemini-3.5-flash-lite,open,,11,Brewed Awakening,brewed awakening
+gemini-3.5-flash-lite,open,,12,Velvet Bean,velvet bean
+gemini-3.5-flash-lite,open,,13,Bean & Borough,bean & borough
+gemini-3.5-flash-lite,open,,14,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,15,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,16,Velvet Bean,velvet bean
+gemini-3.5-flash-lite,open,,17,Velvet Bean,velvet bean
+gemini-3.5-flash-lite,open,,18,Brew & Bound,brew & bound
+gemini-3.5-flash-lite,open,,19,The Daily Grind,the daily grind
+gemini-3.5-flash-lite,open,,20,Velvet Bean,velvet bean

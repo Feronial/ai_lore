@@ -20,6 +20,7 @@ class FakeModel:
 
     def __init__(self):
         self.prompts_received = []
+        self.texts_counted = []
         # A test can change these to imitate a strange reply.
         self.candidates_token_count = 200  # the visible answer
         self.thoughts_token_count = 300  # the hidden thinking
@@ -37,6 +38,12 @@ class FakeModel:
         return SimpleNamespace(text="A fake answer.", usage_metadata=usage)
 
 
+    def count(self, text, model):
+        """Pretend to count tokens: always 7."""
+        self.texts_counted.append(text)
+        return 7
+
+
 @pytest.fixture
 def fake_model(tmp_path, monkeypatch):
     """Point llm.py at a fake model and at temporary files, and reset spending."""
@@ -45,6 +52,8 @@ def fake_model(tmp_path, monkeypatch):
 
     model = FakeModel()
     monkeypatch.setattr(llm, "_send_to_gemini", model.send)
+    monkeypatch.setattr(llm, "_count_with_gemini", model.count)
+    monkeypatch.setattr(llm, "new_count_calls", 0)
     monkeypatch.setattr(llm, "PRICES_FILE", prices_file)
     monkeypatch.setattr(llm, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(llm, "LOG_FILE", tmp_path / "calls.jsonl")
@@ -175,3 +184,23 @@ def test_missing_total_gives_a_warning(fake_model, capsys):
 
     printed = capsys.readouterr().out
     assert "missing: thoughts_token_count, total_token_count" in printed
+
+
+def test_second_count_of_the_same_text_comes_from_cache(fake_model):
+    first = llm.count_tokens("some text", "fake-model")
+    second = llm.count_tokens("some text", "fake-model")
+
+    assert first == second == 7
+    assert len(fake_model.texts_counted) == 1
+    assert llm.new_count_calls == 1
+
+
+def test_count_and_answer_for_the_same_text_do_not_mix(fake_model):
+    answer = llm.ask("some text", "fake-model", budget_usd=1.00)
+    count = llm.count_tokens("some text", "fake-model")
+
+    assert count == 7
+    assert answer.text == "A fake answer."
+    assert len(fake_model.prompts_received) == 1
+    assert len(fake_model.texts_counted) == 1
+    assert len(list(llm.CACHE_DIR.iterdir())) == 2

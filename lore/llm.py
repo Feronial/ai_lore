@@ -1,8 +1,9 @@
 """The one door in front of the model.
 
-Every model call in this repository goes through `ask`. The door does four
+Every model call in this repository goes through this file. `ask` does four
 jobs on each call: it writes a log line, works out the price, reuses a saved
 answer when it has one (the cache), and refuses to pass a spending limit.
+`count_tokens` only measures a text. It is free, so it only uses the cache.
 """
 
 import hashlib
@@ -42,6 +43,10 @@ TEMPORARY_ERROR_CODES = {429, 500, 502, 503, 504}
 # USD spent on new calls since this Python process started. One process is one
 # run, so this is what the budget limit is compared with.
 spent_usd = 0.0
+
+# Counting calls really sent since this Python process started. A count that
+# comes from the cache is not added.
+new_count_calls = 0
 
 
 class BudgetExceededError(RuntimeError):
@@ -95,6 +100,24 @@ def ask(prompt, model, sample=1, max_output_tokens=DEFAULT_MAX_OUTPUT_TOKENS, *,
     return answer
 
 
+def count_tokens(text, model):
+    """Return how many tokens a text is for a model, without asking for an answer.
+
+    A token is a piece of text, often part of a word, that the model reads as
+    one unit. Counting is free of charge, so there is no budget check here.
+    """
+    global new_count_calls
+
+    cache_file = _count_cache_file(text, model)
+    if cache_file.exists():
+        return json.loads(cache_file.read_text(encoding="utf-8"))["total_tokens"]
+
+    total_tokens = _with_retries(_count_with_gemini, text, model)
+    new_count_calls = new_count_calls + 1
+    _write_count_to_cache(cache_file, text, model, total_tokens)
+    return total_tokens
+
+
 def _load_prices(model):
     """Read the input and output price of one model from prices.yaml."""
     all_prices = yaml.safe_load(PRICES_FILE.read_text(encoding="utf-8"))
@@ -127,7 +150,11 @@ def _cache_file(prompt, model, sample, max_output_tokens):
     The file name is a hash of the call: a short fingerprint that is the same
     for the same input and different as soon as any part of the input changes.
     """
-    key = _cache_key(prompt, model, sample, max_output_tokens)
+    return _file_for_key(_cache_key(prompt, model, sample, max_output_tokens))
+
+
+def _file_for_key(key):
+    """Turn a cache key into the path of its cache file."""
     # sort_keys gives the same text every time, whatever order the dict is in.
     key_as_text = json.dumps(key, sort_keys=True)
     fingerprint = hashlib.sha256(key_as_text.encode("utf-8")).hexdigest()
@@ -142,6 +169,27 @@ def _cache_key(prompt, model, sample, max_output_tokens):
         "max_output_tokens": max_output_tokens,
         "sample": sample,
     }
+
+
+def _count_cache_file(text, model):
+    """Return the file where the token count of exactly this text is kept."""
+    return _file_for_key(_count_cache_key(text, model))
+
+
+def _count_cache_key(text, model):
+    """List what makes two counts 'the same count'.
+
+    The "kind" entry appears in no answer key, so a count and an answer for the
+    same text can never end up in the same file.
+    """
+    return {"kind": "count_tokens", "model": model, "text": text}
+
+
+def _write_count_to_cache(cache_file, text, model, total_tokens):
+    """Save a new count, together with the text that was counted."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    content = {"key": _count_cache_key(text, model), "total_tokens": total_tokens}
+    cache_file.write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _read_from_cache(cache_file):
@@ -188,7 +236,7 @@ def _check_budget(prompt, max_output_tokens, prices, budget_usd):
 def _get_new_answer(prompt, model, max_output_tokens, prices):
     """Make a real call and turn the reply into a ModelAnswer."""
     started = time.perf_counter()
-    response = _send_with_retries(prompt, model, max_output_tokens)
+    response = _with_retries(_send_to_gemini, prompt, model, max_output_tokens)
     # Waits between retries are included: this is how long we really waited.
     seconds = time.perf_counter() - started
 
@@ -268,11 +316,14 @@ def _count_tokens(usage):
     return input_tokens, output_tokens, thinking_tokens
 
 
-def _send_with_retries(prompt, model, max_output_tokens):
-    """Send the prompt, trying again after a rate limit or temporary server error."""
+def _with_retries(call, *arguments):
+    """Run a network call, trying again after a rate limit or temporary server error.
+
+    `call` is the function to run and `arguments` are what it is given.
+    """
     for wait_seconds in RETRY_WAITS_SECONDS:
         try:
-            return _send_to_gemini(prompt, model, max_output_tokens)
+            return call(*arguments)
         except errors.APIError as error:
             # Any other error is a real problem that a retry will not fix.
             if error.code not in TEMPORARY_ERROR_CODES:
@@ -280,20 +331,34 @@ def _send_with_retries(prompt, model, max_output_tokens):
             print(f"Temporary error {error.code}. Trying again in {wait_seconds} seconds.")
             time.sleep(wait_seconds)
     # Last try. If it fails too, the error reaches the caller unchanged.
-    return _send_to_gemini(prompt, model, max_output_tokens)
+    return call(*arguments)
 
 
-def _send_to_gemini(prompt, model, max_output_tokens):
-    """Make one network call to Gemini. This is the only place that does."""
+def _create_client():
+    """Open a connection to Gemini with the key from .env."""
     load_dotenv(REPO_ROOT / ".env")
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set. Copy .env.example to .env and paste your key there.")
+    return genai.Client(api_key=api_key)
 
-    client = genai.Client(api_key=api_key)
+
+def _send_to_gemini(prompt, model, max_output_tokens):
+    """Make one network call to Gemini that asks for an answer."""
+    client = _create_client()
     # No temperature, top_p or top_k: current Gemini models ignore them.
     config = types.GenerateContentConfig(max_output_tokens=max_output_tokens)
     return client.models.generate_content(model=model, contents=prompt, config=config)
+
+
+def _count_with_gemini(text, model):
+    """Make one network call to Gemini that only counts the tokens of a text."""
+    client = _create_client()
+    response = client.models.count_tokens(model=model, contents=text)
+    # Saving a missing count would put a wrong number in the cache for good.
+    if response.total_tokens is None:
+        raise RuntimeError(f"Gemini returned no token count for model '{model}'.")
+    return response.total_tokens
 
 
 def _write_log_line(prompt, model, sample, max_output_tokens, answer, added_to_spending_usd):

@@ -1,0 +1,12 @@
+# Paid list prices in USD per one million tokens (Standard tier).
+# We always use the paid price, even while the free tier is in use, so that
+# the cost of two experiments can be compared.
+
+gemini-3.5-flash-lite:
+  # Price for every token we send.
+  input_usd_per_million: 0.30
+  # Price for every token the model writes. The page labels this row
+  # "Output price (including thinking tokens)".
+  output_usd_per_million: 2.50
+  source: https://aistudio.google.com/docs/pricing
+  checked: 2026-12-25

@@ -219,6 +219,9 @@ def _check_usage(usage):
 
     The expected rule is: total = prompt + candidates (the visible answer) +
     thoughts (the thinking). An empty string means the rule holds.
+
+    One gap is accepted: only the thoughts count is missing and the total is
+    prompt + candidates. The total then shows that there was no thinking.
     """
     parts = {
         "prompt_token_count": usage.prompt_token_count,
@@ -230,7 +233,10 @@ def _check_usage(usage):
     if total is None:
         missing.append("total_token_count")
 
-    if not missing and total == sum(parts.values()):
+    # A missing count adds nothing, so the total can still be compared.
+    counted = sum(count or 0 for count in parts.values())
+    nothing_unexplained = missing in ([], ["thoughts_token_count"])
+    if nothing_unexplained and total == counted:
         return ""
 
     if missing:
@@ -254,7 +260,7 @@ def _count_tokens(usage):
     billed output, with thinking counted exactly once.
     """
     # A count is None when the SDK did not report it. It is counted as 0 to have
-    # a number to work with; _check_usage has already warned about it.
+    # a number to work with; _check_usage has warned if that could be wrong.
     input_tokens = usage.prompt_token_count or 0
     visible_tokens = usage.candidates_token_count or 0
     thinking_tokens = usage.thoughts_token_count or 0

@@ -21,6 +21,7 @@ class FakeModel:
     def __init__(self):
         self.prompts_received = []
         # A test can change these to imitate a strange reply.
+        self.candidates_token_count = 200  # the visible answer
         self.thoughts_token_count = 300  # the hidden thinking
         self.total_token_count = 1500  # 1000 + 200 + 300
 
@@ -29,7 +30,7 @@ class FakeModel:
         self.prompts_received.append(prompt)
         usage = SimpleNamespace(
             prompt_token_count=1000,
-            candidates_token_count=200,  # the visible answer
+            candidates_token_count=self.candidates_token_count,
             thoughts_token_count=self.thoughts_token_count,
             total_token_count=self.total_token_count,
         )
@@ -119,10 +120,23 @@ def test_total_that_does_not_add_up_gives_a_warning(fake_model, capsys):
     assert answer.usage_warning in printed
 
 
-def test_missing_thoughts_field_gives_a_warning(fake_model, capsys):
-    # The total matches 1000 + 200, so only the missing field can raise the warning.
+def test_missing_thoughts_with_matching_total_means_no_thinking(fake_model, capsys):
+    # The total is exactly 1000 + 200, so nothing is left over for thinking.
     fake_model.thoughts_token_count = None
     fake_model.total_token_count = 1200
+
+    answer = llm.ask("question", "fake-model", budget_usd=1.00)
+
+    assert answer.thinking_tokens == 0
+    assert answer.output_tokens == 200
+    assert answer.usage_warning == ""
+    assert "WARNING" not in capsys.readouterr().out
+
+
+def test_missing_thoughts_with_other_total_gives_a_warning(fake_model, capsys):
+    # 300 tokens of the total are unexplained: they may be thinking we did not price.
+    fake_model.thoughts_token_count = None
+    fake_model.total_token_count = 1500
 
     answer = llm.ask("question", "fake-model", budget_usd=1.00)
 
@@ -130,3 +144,34 @@ def test_missing_thoughts_field_gives_a_warning(fake_model, capsys):
     assert "missing: thoughts_token_count" in printed
     assert "thoughts_token_count=None" in printed
     assert answer.usage_warning in printed
+
+
+def test_other_missing_field_gives_a_warning(fake_model, capsys):
+    # The total matches 1000 + 300, so only the missing field can raise the warning.
+    fake_model.candidates_token_count = None
+    fake_model.total_token_count = 1300
+
+    llm.ask("question", "fake-model", budget_usd=1.00)
+
+    assert "missing: candidates_token_count" in capsys.readouterr().out
+
+
+def test_two_missing_fields_give_a_warning(fake_model, capsys):
+    fake_model.candidates_token_count = None
+    fake_model.thoughts_token_count = None
+    fake_model.total_token_count = 1000
+
+    llm.ask("question", "fake-model", budget_usd=1.00)
+
+    printed = capsys.readouterr().out
+    assert "missing: candidates_token_count, thoughts_token_count" in printed
+
+
+def test_missing_total_gives_a_warning(fake_model, capsys):
+    fake_model.thoughts_token_count = None
+    fake_model.total_token_count = None
+
+    llm.ask("question", "fake-model", budget_usd=1.00)
+
+    printed = capsys.readouterr().out
+    assert "missing: thoughts_token_count, total_token_count" in printed

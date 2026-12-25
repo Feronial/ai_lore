@@ -1,0 +1,4 @@
+requested_length,input_tokens,thinking_tokens,visible_output_tokens,cost_usd,seconds,from_cache,input_cost_usd,thinking_cost_usd,visible_output_cost_usd
+one word,12,0,1,6.099999999999999e-06,1.285365500021726,False,3.6e-06,0.0,2.4999999999999998e-06
+one sentence,12,0,27,7.110000000000001e-05,0.8698952000122517,False,3.6e-06,0.0,6.75e-05
+one paragraph,12,0,104,0.00026359999999999996,0.9836854999884963,False,3.6e-06,0.0,0.00026

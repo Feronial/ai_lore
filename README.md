@@ -2,7 +2,7 @@
 
 A hands-on learning lab for building and evaluating LLM systems: RAG, LLM-as-a-judge, human-in-the-loop, agents and fine-tuning.
 
-Every topic is a small, readable experiment with a prediction, a measured result and a chart. All modules work on one project: an assistant that answers questions about Turkish public procurement law and cites the article it used.
+Every topic is a small, readable experiment with a lesson, a measured result and a chart. All modules work on one project: an assistant that answers questions about Turkish public procurement law and cites the article it used.
 
 > This is a learning project, not legal advice.
 
@@ -11,7 +11,7 @@ Every topic is a small, readable experiment with a prediction, a measured result
 | Module | Topic | Status |
 | --- | --- | --- |
 | M0 | [Setup](modules/m00_setup/lesson.md) | Done |
-| M1 | How an LLM behaves | In progress |
+| M1 | [How an LLM behaves](modules/m01_llm_behaviour/part1_tokens/lesson.md) | In progress |
 | M2 | First RAG and the golden set | Not started |
 | M3 | Retrieval metrics | Not started |
 | M4 | Better retrieval | Not started |

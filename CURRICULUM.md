@@ -11,12 +11,12 @@ Fourteen modules, 48 sessions of about two hours. Evaluation gets the most time,
 
 ## How each experiment works
 
-1. **Lesson.** The idea in plain words: why it exists, how it works, every formula explained.
-2. **Prediction.** The expected result, written down with a number before any code runs.
-3. **Build.** The smallest version that answers the question.
-4. **Read.** The code is read and explained back. Unclear parts are rewritten more simply.
-5. **Run.** Numbers and a chart. Then one parameter is changed by hand and it runs again.
-6. **Discuss.** Result against prediction, summed up in a one-page note.
+1. **Lesson.** The theory in plain words: why it exists, how it works inside, every formula explained.
+2. **Build.** The smallest version that answers the question.
+3. **Read.** We stop at the few lines that matter most and go through them, with the libraries they use.
+4. **Run.** Numbers and a chart. Then one part is changed or broken on purpose to see what it was doing.
+5. **Discuss.** What the result means, and where it stops being valid.
+6. **Check.** Questions about the idea, answered in the learner's own words. The aim is understanding, not guessing numbers.
 
 ## The running project
 

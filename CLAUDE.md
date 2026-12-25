@@ -8,11 +8,11 @@ This repository exists so that its owner can learn. He reads every line you writ
 - Work only on the module you are asked for. Its `task.md` is the full scope. If something looks missing, ask instead of adding it.
 - Read `lesson.md` and `task.md` of the module before writing code.
 
-## Predictions come first
+## Understanding comes first
 
-- Before running an experiment, check `prediction.md` in the module folder.
-- If it is not filled in, build the code but do not run the experiment. Ask the learner to write his prediction. Never fill it in or suggest a number.
-- Every question the learner has to answer in a `.md` file is written in Turkish, including the text around it in `prediction.md`. Code, comments and all other documents stay in English.
+- The learner is not asked to guess numbers. Modules from M2 on have no `prediction.md`, and an experiment does not wait for one.
+- Each part has a `questions.md` with a few questions about the idea: why something works, what would break, when to choose it. The tutor writes them and the learner answers after the lesson and the experiment. Never answer them or edit his answers.
+- Every question the learner has to answer in a `.md` file is written in Turkish, including the text around it. Code, comments and all other documents stay in English.
 
 ## Code style
 
@@ -59,6 +59,7 @@ Finish with a short walkthrough:
 1. The files in the order they should be read, one sentence each.
 2. The one function that matters most, and why.
 3. Which parameter to change first, without saying what will happen.
-4. The two ideas in the code that are easiest to misunderstand, each explained in plain words with an everyday comparison.
+4. The libraries used for the first time: what each one does here, the one or two calls worth remembering, and a common alternative.
+5. The two ideas in the code that are easiest to misunderstand, each explained in plain words with an everyday comparison.
 
 Do not end with questions about the code. The learner reads first, and the tutor asks later.

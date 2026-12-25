@@ -41,7 +41,8 @@ An assistant that answers questions about Turkish public procurement law and cit
 **Question:** if I ask the same thing twenty times, how many different answers do I get?
 
 - **Topics:** tokens in Turkish and English, context window, sampling (temperature, top-p), why outputs vary, versioned prompts.
-- **Chart:** language (x) against tokens per 100 words (y).
+- **Chart:** English tokens of an article (x) against Turkish tokens of the same article (y).
+- **Chart:** way of measuring (x) against Turkish tokens divided by English tokens (y): the same text, and per 100 words.
 - **Chart:** temperature (x) against share of distinct answers in 20 runs (y), on an open model that still supports temperature.
 - **Done when:** you can explain why one good answer proves nothing.
 

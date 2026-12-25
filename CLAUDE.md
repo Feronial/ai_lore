@@ -59,4 +59,6 @@ Finish with a short walkthrough:
 1. The files in the order they should be read, one sentence each.
 2. The one function that matters most, and why.
 3. Which parameter to change first, without saying what will happen.
-4. Two questions that test whether the code was understood. Do not include the answers.
+4. The two ideas in the code that are easiest to misunderstand, each explained in plain words with an everyday comparison.
+
+Do not end with questions about the code. The learner reads first, and the tutor asks later.

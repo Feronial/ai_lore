@@ -20,6 +20,9 @@ class FakeModel:
 
     def __init__(self):
         self.prompts_received = []
+        # A test can change these to imitate a strange reply.
+        self.thoughts_token_count = 300  # the hidden thinking
+        self.total_token_count = 1500  # 1000 + 200 + 300
 
     def send(self, prompt, model, max_output_tokens):
         """Reply in the same shape as the real SDK response."""
@@ -27,7 +30,8 @@ class FakeModel:
         usage = SimpleNamespace(
             prompt_token_count=1000,
             candidates_token_count=200,  # the visible answer
-            thoughts_token_count=300,  # the hidden thinking
+            thoughts_token_count=self.thoughts_token_count,
+            total_token_count=self.total_token_count,
         )
         return SimpleNamespace(text="A fake answer.", usage_metadata=usage)
 
@@ -56,6 +60,9 @@ def test_cost_counts_thinking_tokens_once(fake_model):
     assert answer.output_tokens == 500
     # 1000 / 1,000,000 * 1.00  +  500 / 1,000,000 * 10.00  =  0.001 + 0.005
     assert answer.cost_usd == pytest.approx(0.006)
+    assert answer.input_cost_usd == pytest.approx(0.001)
+    assert answer.thinking_cost_usd == pytest.approx(0.003)
+    assert answer.visible_output_cost_usd == pytest.approx(0.002)
 
 
 def test_second_identical_call_comes_from_cache_and_costs_nothing(fake_model):
@@ -92,3 +99,34 @@ def test_budget_limit_stops_a_call_before_it_is_sent(fake_model):
 
     assert fake_model.prompts_received == []
     assert llm.spent_usd == 0.0
+
+
+def test_matching_usage_gives_no_warning(fake_model, capsys):
+    answer = llm.ask("question", "fake-model", budget_usd=1.00)
+
+    assert answer.usage_warning == ""
+    assert "WARNING" not in capsys.readouterr().out
+
+
+def test_total_that_does_not_add_up_gives_a_warning(fake_model, capsys):
+    fake_model.total_token_count = 1600
+
+    answer = llm.ask("question", "fake-model", budget_usd=1.00)
+
+    printed = capsys.readouterr().out
+    assert "total is 1600 but the parts add up to 1500" in printed
+    assert "thoughts_token_count=300" in printed
+    assert answer.usage_warning in printed
+
+
+def test_missing_thoughts_field_gives_a_warning(fake_model, capsys):
+    # The total matches 1000 + 200, so only the missing field can raise the warning.
+    fake_model.thoughts_token_count = None
+    fake_model.total_token_count = 1200
+
+    answer = llm.ask("question", "fake-model", budget_usd=1.00)
+
+    printed = capsys.readouterr().out
+    assert "missing: thoughts_token_count" in printed
+    assert "thoughts_token_count=None" in printed
+    assert answer.usage_warning in printed

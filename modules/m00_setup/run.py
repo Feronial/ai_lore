@@ -21,7 +21,6 @@ from lore.llm import ask
 MODULE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = MODULE_DIR / "config.yaml"
 RESULTS_DIR = MODULE_DIR / "results"
-PRICES_FILE = MODULE_DIR.parent.parent / "lore" / "prices.yaml"
 
 
 def load_yaml(yaml_file):
@@ -34,15 +33,9 @@ def build_prompt(question, requested_length):
     return f"{question} Answer in {requested_length}."
 
 
-def make_row(requested_length, answer, prices):
-    """Turn one answer into one row of the results table.
-
-    The cost is split into three parts for the chart. Thinking and visible
-    output are both priced as output, because that is how they are billed.
-    """
+def make_row(requested_length, answer):
+    """Turn one answer into one row of the results table."""
     visible_output_tokens = answer.output_tokens - answer.thinking_tokens
-    input_price = prices["input_usd_per_million"]
-    output_price = prices["output_usd_per_million"]
     return {
         "requested_length": requested_length,
         "input_tokens": answer.input_tokens,
@@ -51,9 +44,9 @@ def make_row(requested_length, answer, prices):
         "cost_usd": answer.cost_usd,
         "seconds": answer.seconds,
         "from_cache": answer.from_cache,
-        "input_cost_usd": answer.input_tokens / 1_000_000 * input_price,
-        "thinking_cost_usd": answer.thinking_tokens / 1_000_000 * output_price,
-        "visible_output_cost_usd": visible_output_tokens / 1_000_000 * output_price,
+        "input_cost_usd": answer.input_cost_usd,
+        "thinking_cost_usd": answer.thinking_cost_usd,
+        "visible_output_cost_usd": answer.visible_output_cost_usd,
     }
 
 
@@ -136,7 +129,6 @@ def draw_chart(rows, model, chart_file):
 def main():
     """Run the three calls and write the table, the CSV and the chart."""
     config = load_yaml(CONFIG_FILE)
-    prices = load_yaml(PRICES_FILE)[config["model"]]
 
     rows = []
     for requested_length in config["requested_lengths"]:
@@ -146,7 +138,7 @@ def main():
             max_output_tokens=config["max_output_tokens"],
             budget_usd=config["budget_usd"],
         )
-        rows.append(make_row(requested_length, answer, prices))
+        rows.append(make_row(requested_length, answer))
 
     print_table(rows)
     print_spending(rows, config["budget_usd"])

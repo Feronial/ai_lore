@@ -56,9 +56,13 @@ class ModelAnswer:
     input_tokens: int  # everything we sent
     output_tokens: int  # everything the model wrote: visible text plus thinking
     thinking_tokens: int  # the hidden part of output_tokens
-    cost_usd: float  # list price of this call's tokens
+    input_cost_usd: float  # list price of what we sent
+    thinking_cost_usd: float  # list price of the hidden thinking
+    visible_output_cost_usd: float  # list price of the text we can read
+    cost_usd: float  # the three costs above added together
     seconds: float  # how long the model took when the call was really made
     from_cache: bool  # True when no new call was made
+    usage_warning: str = ""  # filled in when the token counts do not add up
 
 
 def ask(prompt, model, sample=1, max_output_tokens=DEFAULT_MAX_OUTPUT_TOKENS, *, budget_usd):
@@ -99,15 +103,22 @@ def _load_prices(model):
     return all_prices[model]
 
 
-def _cost_usd(input_tokens, output_tokens, prices):
-    """Apply the cost formula from the lesson.
+def _token_cost_usd(tokens, usd_per_million):
+    """Price a number of tokens. Prices are quoted per one million tokens."""
+    return tokens / 1_000_000 * usd_per_million
 
-    Prices are quoted per one million tokens, so each count is divided by one
-    million first.
+
+def _split_cost_usd(input_tokens, thinking_tokens, visible_tokens, prices):
+    """Apply the cost formula from the lesson, keeping its parts separate.
+
+    Thinking and visible output are both charged at the output price.
     """
-    input_cost = input_tokens / 1_000_000 * prices["input_usd_per_million"]
-    output_cost = output_tokens / 1_000_000 * prices["output_usd_per_million"]
-    return input_cost + output_cost
+    output_price = prices["output_usd_per_million"]
+    return {
+        "input_cost_usd": _token_cost_usd(input_tokens, prices["input_usd_per_million"]),
+        "thinking_cost_usd": _token_cost_usd(thinking_tokens, output_price),
+        "visible_output_cost_usd": _token_cost_usd(visible_tokens, output_price),
+    }
 
 
 def _cache_file(prompt, model, sample, max_output_tokens):
@@ -164,7 +175,8 @@ def _check_budget(prompt, max_output_tokens, prices, budget_usd):
     allowed output token.
     """
     estimated_input_tokens = _estimate_input_tokens(prompt)
-    worst_case_usd = _cost_usd(estimated_input_tokens, max_output_tokens, prices)
+    worst_case_parts = _split_cost_usd(estimated_input_tokens, 0, max_output_tokens, prices)
+    worst_case_usd = sum(worst_case_parts.values())
     if spent_usd + worst_case_usd > budget_usd:
         raise BudgetExceededError(
             f"Budget stop: this run has spent {spent_usd:.6f} USD and the next call "
@@ -180,16 +192,56 @@ def _get_new_answer(prompt, model, max_output_tokens, prices):
     # Waits between retries are included: this is how long we really waited.
     seconds = time.perf_counter() - started
 
-    input_tokens, output_tokens, thinking_tokens = _count_tokens(response.usage_metadata)
+    usage = response.usage_metadata
+    usage_warning = _check_usage(usage)
+    if usage_warning:
+        print(usage_warning)
+
+    input_tokens, output_tokens, thinking_tokens = _count_tokens(usage)
+    visible_tokens = output_tokens - thinking_tokens
+    cost_parts = _split_cost_usd(input_tokens, thinking_tokens, visible_tokens, prices)
     return ModelAnswer(
         # The reply has no text when the model wrote nothing visible.
         text=response.text or "",
         input_tokens=input_tokens,
         output_tokens=output_tokens,
         thinking_tokens=thinking_tokens,
-        cost_usd=_cost_usd(input_tokens, output_tokens, prices),
+        **cost_parts,
+        cost_usd=sum(cost_parts.values()),
         seconds=seconds,
         from_cache=False,
+        usage_warning=usage_warning,
+    )
+
+
+def _check_usage(usage):
+    """Return a warning if the SDK's token counts are incomplete or do not add up.
+
+    The expected rule is: total = prompt + candidates (the visible answer) +
+    thoughts (the thinking). An empty string means the rule holds.
+    """
+    parts = {
+        "prompt_token_count": usage.prompt_token_count,
+        "candidates_token_count": usage.candidates_token_count,
+        "thoughts_token_count": usage.thoughts_token_count,
+    }
+    total = usage.total_token_count
+    missing = [name for name, count in parts.items() if count is None]
+    if total is None:
+        missing.append("total_token_count")
+
+    if not missing and total == sum(parts.values()):
+        return ""
+
+    if missing:
+        problem = f"missing: {', '.join(missing)}"
+    else:
+        problem = f"total is {total} but the parts add up to {sum(parts.values())}"
+    raw_numbers = ", ".join(f"{name}={count}" for name, count in parts.items())
+    return (
+        f"WARNING: token usage check failed ({problem}). "
+        f"Raw usage: {raw_numbers}, total_token_count={total}. "
+        "A missing count is priced as 0 here, so the tokens and cost of this call may be wrong."
     )
 
 
@@ -201,7 +253,8 @@ def _count_tokens(usage):
     answer only, and thinking is a separate number. Adding the two gives the
     billed output, with thinking counted exactly once.
     """
-    # A count is None when there is nothing to report, for example no thinking.
+    # A count is None when the SDK did not report it. It is counted as 0 to have
+    # a number to work with; _check_usage has already warned about it.
     input_tokens = usage.prompt_token_count or 0
     visible_tokens = usage.candidates_token_count or 0
     thinking_tokens = usage.thoughts_token_count or 0

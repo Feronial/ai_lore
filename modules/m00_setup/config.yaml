@@ -1,0 +1,23 @@
+# Settings for the M0 experiment. Change a value here, then run run.py again.
+
+# The model that answers. Its prices must be listed in lore/prices.yaml.
+# Another model means other prices and other answers.
+model: gemini-3.5-flash-lite
+
+# The most this run may spend on new calls, in USD. A call whose worst case
+# would pass this limit is refused before it is sent.
+budget_usd: 0.05
+
+# Upper limit on the tokens the model may write in one answer. A higher limit
+# allows longer answers and raises the worst case that the budget check assumes.
+max_output_tokens: 1024
+
+# The question asked in every call.
+question: "What is a public tender?"
+
+# One call is made for each entry. The text is placed after "Answer in", and
+# it also becomes the label on the x-axis of the chart.
+requested_lengths:
+  - one word
+  - one sentence
+  - one paragraph

@@ -1,0 +1,9 @@
+# Settings for the M1 part 1 experiment. Change a value here, then run run.py again.
+
+# The model whose tokenizer (the program that cuts text into tokens) does the
+# counting. Another model may have another tokenizer, and it needs new counts.
+model: gemini-3.5-flash-lite
+
+# The texts to compare, as a path from the repository root. The file needs the
+# columns article, turkish and english.
+data_path: data/parallel/udhr.csv

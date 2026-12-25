@@ -10,8 +10,8 @@ Every topic is a small, readable experiment with a prediction, a measured result
 
 | Module | Topic | Status |
 | --- | --- | --- |
-| M0 | Setup | In progress |
-| M1 | How an LLM behaves | Not started |
+| M0 | [Setup](modules/m00_setup/lesson.md) | Done |
+| M1 | How an LLM behaves | In progress |
 | M2 | First RAG and the golden set | Not started |
 | M3 | Retrieval metrics | Not started |
 | M4 | Better retrieval | Not started |

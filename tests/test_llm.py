@@ -21,6 +21,7 @@ class FakeModel:
     def __init__(self):
         self.prompts_received = []
         self.texts_counted = []
+        self.local_options = []
         # A test can change these to imitate a strange reply.
         self.candidates_token_count = 200  # the visible answer
         self.thoughts_token_count = 300  # the hidden thinking
@@ -44,6 +45,12 @@ class FakeModel:
         return 7
 
 
+    def generate_locally(self, prompt, model, options):
+        """Reply in the same shape as Ollama."""
+        self.local_options.append(options)
+        return {"response": "A local answer.", "eval_count": 4}
+
+
 @pytest.fixture
 def fake_model(tmp_path, monkeypatch):
     """Point llm.py at a fake model and at temporary files, and reset spending."""
@@ -54,6 +61,8 @@ def fake_model(tmp_path, monkeypatch):
     monkeypatch.setattr(llm, "_send_to_gemini", model.send)
     monkeypatch.setattr(llm, "_count_with_gemini", model.count)
     monkeypatch.setattr(llm, "new_count_calls", 0)
+    monkeypatch.setattr(llm, "_send_to_ollama", model.generate_locally)
+    monkeypatch.setattr(llm, "new_local_calls", 0)
     monkeypatch.setattr(llm, "PRICES_FILE", prices_file)
     monkeypatch.setattr(llm, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(llm, "LOG_FILE", tmp_path / "calls.jsonl")
@@ -204,3 +213,34 @@ def test_count_and_answer_for_the_same_text_do_not_mix(fake_model):
     assert len(fake_model.prompts_received) == 1
     assert len(fake_model.texts_counted) == 1
     assert len(list(llm.CACHE_DIR.iterdir())) == 2
+
+
+def test_same_local_call_uses_cache_and_other_temperature_does_not(fake_model):
+    first = llm.ask_local("question", "local-model", temperature=0.7)
+    second = llm.ask_local("question", "local-model", temperature=0.7)
+
+    assert first == second == "A local answer."
+    assert llm.new_local_calls == 1
+
+    llm.ask_local("question", "local-model", temperature=1.0)
+    assert llm.new_local_calls == 2
+
+
+def test_local_call_sends_seed_and_switches_other_settings_off(fake_model):
+    llm.ask_local("question", "local-model", temperature=0.3, sample=5, max_output_tokens=64)
+
+    options = fake_model.local_options[0]
+    assert options["seed"] == 5
+    assert options["temperature"] == 0.3
+    assert options["num_predict"] == 64
+    assert options["top_k"] == 0
+    assert options["repeat_penalty"] == 1.0
+
+
+def test_local_answer_does_not_share_cache_with_gemini(fake_model):
+    llm.ask("question", "fake-model", budget_usd=1.00)
+    llm.count_tokens("question", "fake-model")
+    local = llm.ask_local("question", "fake-model", temperature=0)
+
+    assert local == "A local answer."
+    assert len(list(llm.CACHE_DIR.iterdir())) == 3

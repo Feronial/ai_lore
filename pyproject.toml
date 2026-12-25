@@ -1,0 +1,32 @@
+[project]
+name = "ai-lore"
+version = "0.1.0"
+description = "A hands-on learning lab for building and evaluating LLM systems."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai",
+    "matplotlib",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+# The build system lets uv install the `lore` folder into the virtual
+# environment. Without it, `import lore` would fail when a script is started
+# from inside `modules/`.
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Our package is the `lore` folder in the repository root, not `src/ai_lore`.
+module-name = "lore"
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

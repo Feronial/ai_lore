@@ -12,6 +12,7 @@ This repository exists so that its owner can learn. He reads every line you writ
 
 - Before running an experiment, check `prediction.md` in the module folder.
 - If it is not filled in, build the code but do not run the experiment. Ask the learner to write his prediction. Never fill it in or suggest a number.
+- Every question the learner has to answer in a `.md` file is written in Turkish, including the text around it in `prediction.md`. Code, comments and all other documents stay in English.
 
 ## Code style
 
